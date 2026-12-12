@@ -56,7 +56,7 @@
 - Release PAUSED do judge timeout: `rel-5aa68895e7`, coverage 55% < 90%. Release PROMOTED: `rel-fe67227741`, gate PASS, production v2.
 - PR v2 xanh: https://github.com/Liemt0165/K5-Track2-DAY26-NguyenThanhLiem-2A202603358-LLMOps-AgentOps-Release-Observability/pull/1 — workflow run `48970949594`.
 - Cùng ticket T002: v1 trace `1f94c0f0a8b707fa32cb6677cf2207bd` dự đoán priority P3 (sai); v2 trace `49efae83872caf1baff5ec94fddeb7e1` dự đoán P2 (đúng).
-- Ảnh PR check xanh và ảnh so trace v1/v2 chưa được lưu; link PR và workflow run ở trên là bằng chứng tra cứu hiện có.
+- Ảnh bằng chứng: [PR xanh](../../submission/evidence/cp4-pr-green.png), [trace v1 T002](../../submission/evidence/cp4-trace-v1.png) và [trace v2 T002](../../submission/evidence/cp4-trace-v2.png). Cùng ticket T002, v1 trả priority P3 còn v2 trả P2.
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
@@ -68,7 +68,7 @@
 - Rollback: `python src/run.py rollback --to-version 2 --reason "Hotfix làm JSON không hợp lệ; khôi phục v2 đã qua gate." --ticket INC-2601`. Audit ghi rollback 5 giây sau override; thao tác chỉ dời nhãn production về version đã đăng ký nên không cần build/deploy lại code.
 - Phòng ngừa: giữ ngưỡng JSON validity và score-drop, yêu cầu eval đầy đủ trước promote, và chỉ override khi có ticket, người phê duyệt và theo dõi sau phát hành.
 - PR check đỏ: https://github.com/Liemt0165/K5-Track2-DAY26-NguyenThanhLiem-2A202603358-LLMOps-AgentOps-Release-Observability/pull/2 — workflow run `48971452509` (gate fail).
-- Ảnh PR check đỏ và ảnh hai trace hotfix chưa được lưu; PR và report JSON có thể dùng để đối chiếu trong lúc bổ sung ảnh.
+- Ảnh bằng chứng: [PR đỏ](../../submission/evidence/cp5-pr-red.png), [trace hotfix T002](../../submission/evidence/cp5-trace-hotfix-1.png) và [trace hotfix T004](../../submission/evidence/cp5-trace-hotfix-2.png). Cả hai trace hiển thị cảnh báo JSON không hợp lệ (`finish_reason=length`).
 
 ## 7. Bonus
 
@@ -80,15 +80,11 @@ Gemini ADK mất khoảng một phút mỗi lượt gọi nhưng hoàn thành đ
 
 ## 9. Tự đánh giá
 
-- Chưa chốt điểm tự chấm. Các metric, trace ID, audit và hai workflow run đã có; phần bằng chứng ảnh Langfuse/PR còn thiếu, email chưa điền và link repo chưa nộp trên LMS.
-- Học được rằng đủ điểm tuyệt đối không thay thế việc so với baseline; gate cần trả INCONCLUSIVE khi thiếu bằng chứng. Digest bất biến giúp rollback tới đúng bundle, còn audit cho biết ai phát hành và vì sao.
+- CP1–CP5 đã hoàn thành, có report, audit và ảnh bằng chứng trong repo. Điểm cần cải thiện là chi phí mỗi mẫu tăng 28.12% ở v2; nếu tiếp tục phát triển, mình sẽ tối ưu chi phí nhưng giữ score 90% và các ngưỡng latency/cost trong policy.
+- Học được rằng đủ điểm tuyệt đối không thay thế việc so với baseline; gate cần trả INCONCLUSIVE khi thiếu bằng chứng. Digest bất biến giúp rollback tới đúng bundle, còn audit cho biết ai phát hành và vì sao. Chưa làm bonus B1/B2.
 
 ## 10. Tài liệu tham khảo
 
 - Langfuse Google ADK integration guide: https://langfuse.com/integrations/frameworks/google-adk
 - Langfuse Observations API v2: https://langfuse.com/docs/api-and-data-platform/features/public-api
 - ChatGPT được dùng để giải thích lab, hoàn thiện code được phép sửa, chạy các checkpoint và tổng hợp số liệu/trace thực tế.
-
-
-
-
