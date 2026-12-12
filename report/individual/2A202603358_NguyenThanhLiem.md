@@ -25,8 +25,8 @@
 - Digest gồm `model`, `params`, `prompt`, `tools`; bỏ qua trường mô tả như `name`, `description`, `commit_message`. Các trường pinned quyết định hành vi nên thay đổi chúng phải tạo digest mới.
 - Baseline v1 (20 mẫu): score **71.7%**; category **90%**; priority **75%**; escalate **50%**; JSON hợp lệ **95%**; tool error **0%**; p95 **1070.8 ms**; cost **$0.000064/item**.
 - Field yếu nhất là `escalate`. Hai trace sai:
-  - T004 `3ed07221276e94edbefeaadbc734acdb`: ticket hàng hỏng, output `escalate=true` trong khi nhãn đúng là `false`.
-  - T006 `23a18f721fc5887c345a12dd6a692437`: ticket hoàn tiền, output `escalate=true` trong khi nhãn đúng là `false`.
+  - T004 `595bd39537550f0c4a5395258df73482`: ticket hàng hỏng, output `escalate=true` trong khi nhãn đúng là `false`.
+  - T006 `1da65daaf49fd3d4a7469fae73c1d33c`: ticket hoàn tiền, output `escalate=true` trong khi nhãn đúng là `false`.
 - Theo guard trong CLI, nếu nội dung pinned của `v1.yaml` đổi sau đăng ký, digest file sẽ lệch registry và eval production bị dừng. Mình không sửa file v1 vì RULES cấm sửa bundle gốc; kết luận này dựa trên bước kiểm tra digest của CLI. Version bất biến giúp xác định chính xác cấu hình đã chạy.
 - Ảnh Langfuse lọc theo version v1 chưa được lưu; cần chụp trước khi nộp.
 
@@ -88,5 +88,6 @@ Gemini ADK mất khoảng một phút mỗi lượt gọi nhưng hoàn thành đ
 - Langfuse Google ADK integration guide: https://langfuse.com/integrations/frameworks/google-adk
 - Langfuse Observations API v2: https://langfuse.com/docs/api-and-data-platform/features/public-api
 - ChatGPT được dùng để giải thích lab, hoàn thiện code được phép sửa, chạy các checkpoint và tổng hợp số liệu/trace thực tế.
+
 
 
