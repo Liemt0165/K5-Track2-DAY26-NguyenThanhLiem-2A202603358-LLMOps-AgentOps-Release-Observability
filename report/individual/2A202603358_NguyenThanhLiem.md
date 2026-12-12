@@ -15,7 +15,8 @@
 - Example 2 (tên/tag/metadata): trace `fe838556556b2d61b1d0ca2900a675d5` — `hello-agent-request`, tags `google-adk`, `cookbook`, metadata `example=named-trace`.
 - Example 3 (pipeline): trace `fbaa4a43928f4d50afecc11951213876` — `research-pipeline`, có span `researcher` rồi `writer`.
 - Example 4 (score): trace `df9192abe21864a0b6201a9df032e62e` — `adk-request`, score `user-feedback=1` (NUMERIC).
-- Ảnh chụp Langfuse sẽ được lưu vào `submission/evidence/` trước khi nộp.
+- Ảnh bằng chứng đã lưu: [Example 1](../../submission/evidence/cp1-trace-example1.png) và [Example 2](../../submission/evidence/cp1-trace-named.png). Example 2 đã mở Metadata để thấy `example=named-trace`; tên trace `hello-agent-request` nằm sát mép dưới ảnh nhưng vẫn đọc được.
+- Còn thiếu ảnh Example 3 (pipeline) và Example 4 (score) trong `submission/evidence/`.
 - Example 2 dùng `run_async()` vì `runner.run()` thực thi trên worker thread nền, làm mất OTel context đang chứa trace name/tags/metadata. `run_async()` chạy trong context hiện tại.
 
 ## 3. CP2 — Release unit và baseline
