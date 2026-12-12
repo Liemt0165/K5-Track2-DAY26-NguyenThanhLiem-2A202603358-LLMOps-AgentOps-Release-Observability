@@ -30,7 +30,7 @@
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -95,6 +95,27 @@
       "to": 1,
       "at": "2026-12-12T11:23:18+00:00",
       "reason": "rollback: Chuẩn bị CI PR v2 chạy từ production baseline v1. (INC-CI-V2)"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T11:53:40+00:00",
+      "reason": "release rel-fe67227741: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T11:53:56+00:00",
+      "reason": "override emergency-promotion-v1: Khẩn cấp theo yêu cầu kinh doanh; theo dõi sát và rollback ngay khi phát hiện regression. (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T11:54:01+00:00",
+      "reason": "rollback: Hotfix làm JSON không hợp lệ; khôi phục v2 đã qua gate. (INC-2601)"
     }
   ]
 }
