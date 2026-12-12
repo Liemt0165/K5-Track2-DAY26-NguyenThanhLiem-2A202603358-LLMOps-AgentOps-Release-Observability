@@ -1,0 +1,4 @@
+﻿CP5 PR red
+PR: https://github.com/Liemt0165/K5-Track2-DAY26-NguyenThanhLiem-2A202603358-LLMOps-AgentOps-Release-Observability/pull/2
+Workflow: https://github.com/Liemt0165/K5-Track2-DAY26-NguyenThanhLiem-2A202603358-LLMOps-AgentOps-Release-Observability/actions/runs/48971452509
+Check: gate FAIL as expected for max_tokens=40
