@@ -15,8 +15,8 @@
 - Example 2 (tên/tag/metadata): trace `fe838556556b2d61b1d0ca2900a675d5` — `hello-agent-request`, tags `google-adk`, `cookbook`, metadata `example=named-trace`.
 - Example 3 (pipeline): trace `fbaa4a43928f4d50afecc11951213876` — `research-pipeline`, có span `researcher` rồi `writer`.
 - Example 4 (score): trace `df9192abe21864a0b6201a9df032e62e` — `adk-request`, score `user-feedback=1` (NUMERIC).
-- Ảnh bằng chứng đã lưu: [Example 1](../../submission/evidence/cp1-trace-example1.png), [Example 2](../../submission/evidence/cp1-trace-named.png), và [Example 3](../../submission/evidence/cp1-trace-pipeline.png). Example 2 đã mở Metadata để thấy `example=named-trace`; tên trace `hello-agent-request` nằm sát mép dưới ảnh nhưng vẫn đọc được. Example 3 cho thấy hai agent theo thứ tự và token usage.
-- Còn thiếu ảnh Example 4 (score) trong `submission/evidence/`.
+- Ảnh bằng chứng: [Example 1](../../submission/evidence/cp1-trace-example1.png), [Example 2](../../submission/evidence/cp1-trace-named.png), [Example 3](../../submission/evidence/cp1-trace-pipeline.png), và [Example 4 (score)](../../submission/evidence/cp1-trace-score.png). Example 2 đã mở Metadata để thấy `example=named-trace`; tên trace `hello-agent-request` nằm sát mép dưới ảnh nhưng vẫn đọc được. Example 3 cho thấy hai agent theo thứ tự và token usage. Example 4 hiển thị score `user-feedback=1.00` trên trace `adk-request`.
+
 - Example 2 dùng `run_async()` vì `runner.run()` thực thi trên worker thread nền, làm mất OTel context đang chứa trace name/tags/metadata. `run_async()` chạy trong context hiện tại.
 
 ## 3. CP2 — Release unit và baseline
@@ -88,4 +88,5 @@ Gemini ADK mất khoảng một phút mỗi lượt gọi nhưng hoàn thành đ
 - Langfuse Google ADK integration guide: https://langfuse.com/integrations/frameworks/google-adk
 - Langfuse Observations API v2: https://langfuse.com/docs/api-and-data-platform/features/public-api
 - ChatGPT được dùng để giải thích lab, hoàn thiện code được phép sửa, chạy các checkpoint và tổng hợp số liệu/trace thực tế.
+
 
