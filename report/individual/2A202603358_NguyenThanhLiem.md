@@ -26,7 +26,8 @@
 - Field yếu nhất là `escalate`. Hai trace sai:
   - T004 `3ed07221276e94edbefeaadbc734acdb`: ticket hàng hỏng, output `escalate=true` trong khi nhãn đúng là `false`.
   - T006 `23a18f721fc5887c345a12dd6a692437`: ticket hoàn tiền, output `escalate=true` trong khi nhãn đúng là `false`.
-- Sửa `v1.yaml` sau khi đăng ký khiến digest file không khớp registry; CLI từ chối eval production. Version bất biến giúp biết chính xác cấu hình đã chạy.
+- Theo guard trong CLI, nếu nội dung pinned của `v1.yaml` đổi sau đăng ký, digest file sẽ lệch registry và eval production bị dừng. Mình không sửa file v1 vì RULES cấm sửa bundle gốc; kết luận này dựa trên bước kiểm tra digest của CLI. Version bất biến giúp xác định chính xác cấu hình đã chạy.
+- Ảnh Langfuse lọc theo version v1 chưa được lưu; cần chụp trước khi nộp.
 
 ## 4. CP3 — Eval gate
 
@@ -54,6 +55,7 @@
 - Release PAUSED do judge timeout: `rel-5aa68895e7`, coverage 55% < 90%. Release PROMOTED: `rel-fe67227741`, gate PASS, production v2.
 - PR v2 xanh: https://github.com/Liemt0165/K5-Track2-DAY26-NguyenThanhLiem-2A202603358-LLMOps-AgentOps-Release-Observability/pull/1 — workflow run `48970949594`.
 - Cùng ticket T002: v1 trace `1f94c0f0a8b707fa32cb6677cf2207bd` dự đoán priority P3 (sai); v2 trace `49efae83872caf1baff5ec94fddeb7e1` dự đoán P2 (đúng).
+- Ảnh PR check xanh và ảnh so trace v1/v2 chưa được lưu; link PR và workflow run ở trên là bằng chứng tra cứu hiện có.
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
@@ -65,6 +67,7 @@
 - Rollback: `python src/run.py rollback --to-version 2 --reason "Hotfix làm JSON không hợp lệ; khôi phục v2 đã qua gate." --ticket INC-2601`. Audit ghi rollback 5 giây sau override; thao tác chỉ dời nhãn production về version đã đăng ký nên không cần build/deploy lại code.
 - Phòng ngừa: giữ ngưỡng JSON validity và score-drop, yêu cầu eval đầy đủ trước promote, và chỉ override khi có ticket, người phê duyệt và theo dõi sau phát hành.
 - PR check đỏ: https://github.com/Liemt0165/K5-Track2-DAY26-NguyenThanhLiem-2A202603358-LLMOps-AgentOps-Release-Observability/pull/2 — workflow run `48971452509` (gate fail).
+- Ảnh PR check đỏ và ảnh hai trace hotfix chưa được lưu; PR và report JSON có thể dùng để đối chiếu trong lúc bổ sung ảnh.
 
 ## 7. Bonus
 
@@ -76,7 +79,7 @@ Gemini ADK mất khoảng một phút mỗi lượt gọi nhưng hoàn thành đ
 
 ## 9. Tự đánh giá
 
-- Tự chấm tạm tính: C1 10/10, C2 15/15, C3 25/25, C4 20/20, C5 20/20; C6 chờ hoàn thiện ảnh trace/PR và kiểm tra nộp LMS.
+- Chưa chốt điểm tự chấm. Các metric, trace ID, audit và hai workflow run đã có; phần bằng chứng ảnh Langfuse/PR còn thiếu, email chưa điền và link repo chưa nộp trên LMS.
 - Học được rằng đủ điểm tuyệt đối không thay thế việc so với baseline; gate cần trả INCONCLUSIVE khi thiếu bằng chứng. Digest bất biến giúp rollback tới đúng bundle, còn audit cho biết ai phát hành và vì sao.
 
 ## 10. Tài liệu tham khảo
