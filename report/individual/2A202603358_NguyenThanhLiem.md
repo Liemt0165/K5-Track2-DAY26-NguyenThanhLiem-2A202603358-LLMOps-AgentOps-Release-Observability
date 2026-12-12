@@ -28,7 +28,7 @@
   - T004 `595bd39537550f0c4a5395258df73482`: ticket hàng hỏng, output `escalate=true` trong khi nhãn đúng là `false`.
   - T006 `1da65daaf49fd3d4a7469fae73c1d33c`: ticket hoàn tiền, output `escalate=true` trong khi nhãn đúng là `false`.
 - Theo guard trong CLI, nếu nội dung pinned của `v1.yaml` đổi sau đăng ký, digest file sẽ lệch registry và eval production bị dừng. Mình không sửa file v1 vì RULES cấm sửa bundle gốc; kết luận này dựa trên bước kiểm tra digest của CLI. Version bất biến giúp xác định chính xác cấu hình đã chạy.
-- Ảnh Langfuse lọc theo version v1 chưa được lưu; cần chụp trước khi nộp.
+- Ảnh Langfuse lọc theo Version `v1-417e8368`: [cp2-langfuse-filter-v1.png](../../submission/evidence/cp2-langfuse-filter-v1.png). Ảnh hiển thị bộ lọc Version và các trace baseline v1; hai trace lỗi T004/T006 được đối chiếu riêng ở phần trên.
 
 ## 4. CP3 — Eval gate
 
@@ -88,6 +88,7 @@ Gemini ADK mất khoảng một phút mỗi lượt gọi nhưng hoàn thành đ
 - Langfuse Google ADK integration guide: https://langfuse.com/integrations/frameworks/google-adk
 - Langfuse Observations API v2: https://langfuse.com/docs/api-and-data-platform/features/public-api
 - ChatGPT được dùng để giải thích lab, hoàn thiện code được phép sửa, chạy các checkpoint và tổng hợp số liệu/trace thực tế.
+
 
 
 
