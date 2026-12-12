@@ -1,0 +1,100 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T09:43:51+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 2,
+      "digest": "sha256:1c5dbad35f18d285",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Clarify priority and escalation rules to improve v1 escalation accuracy",
+      "created_at": "2026-12-12T09:44:40+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 3,
+      "digest": "sha256:4b2fc0de6c566bc3",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Giảm chi phí output token theo yêu cầu tài chính",
+      "created_at": "2026-12-12T09:44:57+00:00",
+      "langfuse_version": null
+    }
+  ],
+  "labels": {
+    "production": 1
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T09:43:51+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T09:44:40+00:00",
+      "reason": "release rel-0ee15af56b: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T09:44:57+00:00",
+      "reason": "override emergency-promotion-v1: Khẩn cấp theo yêu cầu kinh doanh; giới hạn thời gian, theo dõi sát và rollback ngay khi phát hiện regression. (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T09:44:58+00:00",
+      "reason": "rollback: Hotfix cắt output làm JSON lỗi; khôi phục bundle v2 đã qua gate. (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 1,
+      "at": "2026-12-12T11:11:26+00:00",
+      "reason": "rollback: Tạm trở về baseline để tái chạy CP4 và ghi trace release v2. (INC-TRACE-01)"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T11:11:37+00:00",
+      "reason": "release rel-4225817582: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T11:11:55+00:00",
+      "reason": "override emergency-promotion-v1: Khẩn cấp theo yêu cầu kinh doanh; theo dõi và rollback ngay khi thấy regression. (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T11:12:02+00:00",
+      "reason": "rollback: Hotfix làm JSON không hợp lệ; trở về v2 đã qua gate. (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 1,
+      "at": "2026-12-12T11:23:18+00:00",
+      "reason": "rollback: Chuẩn bị CI PR v2 chạy từ production baseline v1. (INC-CI-V2)"
+    }
+  ]
+}
